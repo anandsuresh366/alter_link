@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Link Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            box-shadow: 0 0 8px #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #764ba2;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            background: #fff;
+            color: #764ba2;
+            font-size: 13px;
+            padding: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #eee;
+        }
+
+        .success {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #d4ffdb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔐 Secure Link Generator</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Original URL</label>
+        <input type="url" name="original_url" placeholder="https://example.com" required>
+
+        <label>Device Limit</label>
+        <input type="number" name="device_limit" min="1" placeholder="Enter device limit" required>
+
+        <button type="submit">Generate Link</button>
+    </form>
+
+    {% if protected_url %}
+    <div class="result">
+        <strong>Generated Protected Link:</strong><br><br>
+        <span id="generatedLink">{{ protected_url }}</span>
+
+        <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+        <div id="copyMessage" class="success"></div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function copyLink() {
+        const linkText = document.getElementById("generatedLink").innerText;
+        navigator.clipboard.writeText(linkText).then(function() {
+            document.getElementById("copyMessage").innerText = "✅ Link copied to clipboard!";
+        });
+    }
+</script>
+
+</body>
+</html>
